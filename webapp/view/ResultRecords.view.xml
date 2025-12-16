@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="quality.controller.ResultRecords"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="resultRecordsPage" title="{i18n>resultRecordsTitle}" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <ObjectHeader
+                title="Lot: {inspectionModel>InspectionLot}"
+                number="{inspectionModel>LotQuantity}"
+                numberUnit="{inspectionModel>UoM}">
+                <attributes>
+                    <ObjectAttribute text="{inspectionModel>MaterialDesc} ({inspectionModel>MaterialNumber})"/>
+                    <ObjectAttribute text="Plant: {inspectionModel>Plant}"/>
+                    <ObjectAttribute text="Status: {path: 'inspectionModel>UsageDecisionCode', formatter: '.formatStatusText'}"/>
+                </attributes>
+            </ObjectHeader>
+
+            <form:SimpleForm editable="true" layout="ResponsiveGridLayout" title="Record Results">
+                <form:content>
+                    <Label text="{i18n>lblUnrestricted}" />
+                    <Input value="{path: 'inspectionModel>Unrestricted', type: 'sap.ui.model.type.Float'}" 
+                           editable="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                    
+                    <Label text="{i18n>lblBlocked}" />
+                    <Input value="{path: 'inspectionModel>Blocked', type: 'sap.ui.model.type.Float'}" 
+                           editable="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                    
+                    <Label text="{i18n>lblProduction}" />
+                    <Input value="{path: 'inspectionModel>Production', type: 'sap.ui.model.type.Float'}" 
+                           editable="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                </form:content>
+            </form:SimpleForm>
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button text="{i18n>btnSave}" press=".onSave" type="Emphasized" 
+                        visible="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                <Button text="{i18n>usageDecisionTitle}" press=".onNavToComposite" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

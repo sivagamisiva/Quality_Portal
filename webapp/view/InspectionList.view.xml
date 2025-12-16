@@ -1,0 +1,33 @@
+<mvc:View
+    controllerName="quality.controller.InspectionList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="inspectionListPage" title="{i18n>inspectionListTitle}" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <Table id="inspectionTable" items="{inspectionModel>/Z508_QP_INSPECTION_CDS}" growing="true" growingThreshold="20">
+                <columns>
+                    <Column><Text text="{i18n>lblInspectionLot}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>lblMaterial}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>lblPlant}" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>lblQuantity}" /></Column>
+                    <Column hAlign="End"><Text text="{i18n>lblStatus}" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press=".onPressItem">
+                        <cells>
+                            <ObjectIdentifier title="{inspectionModel>InspectionLot}" text="{inspectionModel>InspectionType}"/>
+                            <ObjectAttribute text="{inspectionModel>MaterialNumber} - {inspectionModel>MaterialDesc}"/>
+                            <Text text="{inspectionModel>Plant}"/>
+                            <Text text="{inspectionModel>LotQuantity} {inspectionModel>UoM}"/>
+                            <ObjectStatus 
+                                text="{path: 'inspectionModel>UsageDecisionCode', formatter: '.formatStatusText'}"
+                                state="{path: 'inspectionModel>UsageDecisionCode', formatter: '.formatStatusState'}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

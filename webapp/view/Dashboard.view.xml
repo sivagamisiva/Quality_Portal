@@ -1,0 +1,29 @@
+<mvc:View
+    controllerName="quality.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    displayBlock="true">
+    <Page id="dashboardPage" title="{i18n>dashboardTitle}" showNavButton="false">
+        <content>
+            <VBox class="tileLayout">
+                <GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayoutItem" header="{i18n>tileInspectionList}" subheader="{i18n>inspectionListTitle}" press=".onNavToInspectionList">
+                    <TileContent>
+                        <ImageContent src="sap-icon://list" />
+                    </TileContent>
+                </GenericTile>
+                <GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayoutItem" header="{i18n>tileResultRecords}" subheader="{i18n>resultRecordsTitle}" press=".onNavToInspectionList">
+                    <TileContent>
+                        <ImageContent src="sap-icon://lab" />
+                    </TileContent>
+                </GenericTile>
+                <GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayoutItem" header="{i18n>tileUsageDecision}" subheader="{i18n>usageDecisionTitle}" press=".onNavToInspectionList">
+                    <TileContent>
+                        <ImageContent src="sap-icon://accept" />
+                    </TileContent>
+                </GenericTile>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,36 +1,30 @@
 {
-  "_version": "1.60.0",
+  "_version": "1.32.0",
   "sap.app": {
-    "id": "qualityportal",
+    "id": "quality",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
-      "version": "0.0.1"
+      "version": "1.0.0"
     },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
-    "resources": "resources.json",
     "sourceTemplate": {
-      "id": "@sap/generator-fiori:basic",
-      "version": "1.20.0",
-      "toolsId": "14658099-450b-44d2-ac65-ca08cac5f33d"
+      "id": "html5moduletemplates.basicSAPUI5ApplicationProject",
+      "version": "1.4.0"
     },
     "dataSources": {
-      "Z508_QP_LOGIN_CDS_CDS_VAN": {
-        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='Z508_QP_LOGIN_CDS_CDS_VAN',Version='0001')/$value/",
-        "type": "ODataAnnotation",
-        "settings": {
-          "localUri": "localService/mainService/Z508_QP_LOGIN_CDS_CDS_VAN.xml"
-        }
-      },
-      "mainService": {
+      "Z508_QP_LOGIN_CDS": {
         "uri": "/sap/opu/odata/sap/Z508_QP_LOGIN_CDS_CDS/",
         "type": "OData",
         "settings": {
-          "annotations": [
-            "Z508_QP_LOGIN_CDS_CDS_VAN"
-          ],
-          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "Z508_QP_INSPECTION_CDS": {
+        "uri": "/sap/opu/odata/sap/Z508_QP_INSPECTION_CDS_CDS/",
+        "type": "OData",
+        "settings": {
           "odataVersion": "2.0"
         }
       }
@@ -55,10 +49,12 @@
   "sap.ui5": {
     "flexEnabled": true,
     "dependencies": {
-      "minUI5Version": "1.120.14",
+      "minUI5Version": "1.96.1",
       "libs": {
+        "sap.ui.core": {},
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.f": {},
+        "sap.ushell": {}
       }
     },
     "contentDensities": {
@@ -69,13 +65,28 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "qualityportal.i18n.i18n"
+          "bundleName": "quality.i18n.i18n"
         }
       },
-      "": {
-        "dataSource": "mainService",
-        "preload": true,
-        "settings": {}
+      "loginModel": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Request"
+        },
+        "dataSource": "Z508_QP_LOGIN_CDS",
+        "preload": true
+      },
+      "inspectionModel": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Request"
+        },
+        "dataSource": "Z508_QP_INSPECTION_CDS",
+        "preload": true
       }
     },
     "resources": {
@@ -88,36 +99,93 @@
     "routing": {
       "config": {
         "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "quality.view",
         "controlAggregation": "pages",
         "controlId": "app",
-        "transition": "slide",
-        "type": "View",
-        "viewType": "XML",
-        "path": "qualityportal.view",
-        "async": true,
-        "viewPath": "qualityportal.view"
+        "clearControlAggregation": false
       },
       "routes": [
         {
-          "name": "RouteView1",
-          "pattern": ":?query:",
+          "name": "RouteLogin",
+          "pattern": "",
           "target": [
-            "TargetView1"
+            "TargetLogin"
+          ]
+        },
+        {
+          "name": "RouteDashboard",
+          "pattern": "dashboard",
+          "target": [
+            "TargetDashboard"
+          ]
+        },
+        {
+          "name": "RouteInspectionList",
+          "pattern": "inspectionList",
+          "target": [
+            "TargetInspectionList"
+          ]
+        },
+        {
+          "name": "RouteResultRecords",
+          "pattern": "resultRecords/{InspectionLot}",
+          "target": [
+            "TargetResultRecords"
+          ]
+        },
+        {
+          "name": "RouteUsageDecision",
+          "pattern": "usageDecision/{InspectionLot}",
+          "target": [
+            "TargetUsageDecision"
           ]
         }
       ],
       "targets": {
-        "TargetView1": {
-          "id": "View1",
-          "name": "View1"
+        "TargetLogin": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Login",
+          "viewName": "Login"
+        },
+        "TargetDashboard": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Dashboard",
+          "viewName": "Dashboard"
+        },
+        "TargetInspectionList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "InspectionList",
+          "viewName": "InspectionList"
+        },
+        "TargetResultRecords": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ResultRecords",
+          "viewName": "ResultRecords"
+        },
+        "TargetUsageDecision": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "UsageDecision",
+          "viewName": "UsageDecision"
         }
       }
     },
     "rootView": {
-      "viewName": "qualityportal.view.App",
+      "viewName": "quality.view.App",
       "type": "XML",
-      "id": "App",
-      "async": true
+      "async": true,
+      "id": "App"
     }
   }
 }

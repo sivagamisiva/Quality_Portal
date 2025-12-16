@@ -1,0 +1,29 @@
+<mvc:View
+    controllerName="quality.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="loginPage" showHeader="false">
+        <content>
+            <FlexBox alignItems="Center" justifyContent="Center" height="100%" class="fullHeight">
+                <f:Card class="loginCard sapUiMediumMargin">
+                    <f:header>
+                        <card:Header title="{i18n>loginTitle}" iconSrc="sap-icon://unlocked" />
+                    </f:header>
+                    <f:content>
+                        <VBox class="sapUiSmallMargin">
+                            <Label text="{i18n>username}" required="true"/>
+                            <Input id="usernameInput" placeholder="{i18n>username}" />
+                            <Label text="{i18n>password}" required="true"/>
+                            <Input id="passwordInput" type="Password" placeholder="{i18n>password}" />
+                            <Button text="{i18n>loginBtn}" type="Emphasized" press=".onLogin" class="sapUiSmallMarginTop" width="100%"/>
+                        </VBox>
+                    </f:content>
+                </f:Card>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

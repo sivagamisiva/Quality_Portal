@@ -1,0 +1,53 @@
+<mvc:View
+    controllerName="quality.controller.UsageDecision"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="usageDecisionPage" title="{i18n>usageDecisionTitle}" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <ObjectHeader
+                title="Lot: {inspectionModel>InspectionLot}"
+                number="{inspectionModel>LotQuantity}"
+                numberUnit="{inspectionModel>UoM}"
+                intro="Usage Decision">
+                <attributes>
+                    <ObjectAttribute text="{inspectionModel>MaterialDesc} ({inspectionModel>MaterialNumber})"/>
+                    <ObjectAttribute text="Plant: {inspectionModel>Plant}"/>
+                    <ObjectAttribute text="Status: {path: 'inspectionModel>UsageDecisionCode', formatter: '.formatStatusText'}"/>
+                </attributes>
+                <statuses>
+                      <ObjectStatus text="{path: 'inspectionModel>UsageDecisionCode', formatter: '.formatStatusText'}"
+                                state="{path: 'inspectionModel>UsageDecisionCode', formatter: '.formatStatusState'}" />
+                </statuses>
+            </ObjectHeader>
+
+            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" title="Stock Calculation">
+                <form:content>
+                    <Label text="{i18n>lblUnrestricted}" />
+                    <Text text="{inspectionModel>Unrestricted}" />
+                    
+                    <Label text="{i18n>lblBlocked}" />
+                    <Text text="{inspectionModel>Blocked}" />
+                    
+                    <Label text="{i18n>lblProduction}" />
+                    <Text text="{inspectionModel>Production}" />
+
+                    <Label text="Total Recorded" design="Bold"/>
+                    <Text text="{parts: [
+                        {path: 'inspectionModel>Unrestricted'},
+                        {path: 'inspectionModel>Blocked'},
+                        {path: 'inspectionModel>Production'}
+                    ], formatter: '.calculateTotal'}" />
+                </form:content>
+            </form:SimpleForm>
+
+            <FlexBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginTop" 
+                     visible="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}">
+                <Button text="{i18n>btnApprove}" type="Accept" press=".onApprove" class="sapUiSmallMarginEnd" width="150px"/>
+                <Button text="{i18n>btnReject}" type="Reject" press=".onReject" class="sapUiSmallMarginBegin" width="150px"/>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>
