@@ -4,7 +4,10 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
     displayBlock="true">
-    <Page id="inspectionListPage" title="{i18n>inspectionListTitle}" showNavButton="true" navButtonPress=".onNavBack">
+    <Page id="inspectionListPage" title="{i18n>inspectionListTitle}" showNavButton="false">
+        <headerContent>
+            <Button icon="sap-icon://log" text="Logout" type="Transparent" press=".onLogout"/>
+        </headerContent>
         <content>
             <Table id="inspectionTable" items="{inspectionModel>/Z508_QP_INSPECTION_CDS}" growing="true" growingThreshold="20">
                 <columns>

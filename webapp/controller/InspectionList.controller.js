@@ -17,9 +17,18 @@ sap.ui.define([
             if (sPreviousHash !== undefined) {
                 window.history.go(-1);
             } else {
+                // If we are now the home page, navBack logic might be different or not needed,
+                // but keeping it safe.
                 var oRouter = this.getOwnerComponent().getRouter();
-                oRouter.navTo("RouteDashboard", {}, true);
+                oRouter.navTo("RouteLogin", {}, true); // Back to Login if no history
             }
+        },
+
+        onLogout: function () {
+            var oRouter = this.getOwnerComponent().getRouter();
+            oRouter.navTo("RouteLogin", {}, true);
+            // Optional: Clear session/models if needed here
+            sap.m.MessageToast.show("Logged out successfully");
         },
 
         onPressItem: function (oEvent) {

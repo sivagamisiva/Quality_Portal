@@ -35,9 +35,9 @@ sap.ui.define([
                     if (oData && oData.results && oData.results.length > 0) {
                         var oResult = oData.results[0];
                         if (oResult.login_status === "Success") {
-                            // Navigate to Dashboard
+                            // Navigate to Inspection List directly
                             var oRouter = that.getOwnerComponent().getRouter();
-                            oRouter.navTo("RouteDashboard");
+                            oRouter.navTo("RouteInspectionList");
                         } else {
                             MessageBox.warning("Invalid Credentials");
                         }
