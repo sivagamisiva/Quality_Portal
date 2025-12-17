@@ -22,15 +22,15 @@
                 <form:content>
                     <Label text="{i18n>lblUnrestricted}" />
                     <Input value="{path: 'inspectionModel>Unrestricted', type: 'sap.ui.model.type.Float'}" 
-                           editable="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                           editable="{= ${inspectionModel>UsageDecisionCode} !== 'A' &amp;&amp; ${inspectionModel>UsageDecisionCode} !== 'R'}" />
                     
                     <Label text="{i18n>lblBlocked}" />
                     <Input value="{path: 'inspectionModel>Blocked', type: 'sap.ui.model.type.Float'}" 
-                           editable="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                           editable="{= ${inspectionModel>UsageDecisionCode} !== 'A' &amp;&amp; ${inspectionModel>UsageDecisionCode} !== 'R'}" />
                     
                     <Label text="{i18n>lblProduction}" />
                     <Input value="{path: 'inspectionModel>Production', type: 'sap.ui.model.type.Float'}" 
-                           editable="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                           editable="{= ${inspectionModel>UsageDecisionCode} !== 'A' &amp;&amp; ${inspectionModel>UsageDecisionCode} !== 'R'}" />
                 </form:content>
             </form:SimpleForm>
         </content>
@@ -38,7 +38,7 @@
             <OverflowToolbar>
                 <ToolbarSpacer/>
                 <Button text="{i18n>btnSave}" press=".onSave" type="Emphasized" 
-                        visible="{= ${inspectionModel>UsageDecisionCode} === 'PENDING' || ${inspectionModel>UsageDecisionCode} === ''}" />
+                        visible="{= ${inspectionModel>UsageDecisionCode} !== 'A' &amp;&amp; ${inspectionModel>UsageDecisionCode} !== 'R'}" />
                 <Button text="{i18n>usageDecisionTitle}" press=".onNavToComposite" />
             </OverflowToolbar>
         </footer>
